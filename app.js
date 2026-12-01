@@ -1,7 +1,7 @@
 // Accounting app: quick entry, split payments, balances home screen, entry list, new people, planned spending, receipts, TymeBank SMS drafts.
 'use strict';
 
-const VERSION = '0.11.1';
+const VERSION = '0.11.2';
 const $ = id => document.getElementById(id);
 const store = {
   get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },

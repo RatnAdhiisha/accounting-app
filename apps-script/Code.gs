@@ -352,6 +352,7 @@ function doPost(e) {
 // "GoTyme Bank. You paid R300.00 to J. PHALATSE. Your available balance is R5577.99"
 // "GoTyme Bank formerly TymeBank. You bought Monthly WhatsApp 1.2GB and Voice Bundle from MTN, for 0787312560. Your available balance is 4255.12"
 //   (no amount: it is worked out from the last balance, and the app asks to check it)
+// "GoTyme Bank formerly TymeBank. R1,000 was withdrawn from your account via Pick n Pay. Bal R4,241.51."
 // Anything not understood still becomes a draft, with the whole SMS as the note.
 const MONTHS_ = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 
@@ -380,6 +381,9 @@ function parseSms_(text, now) {
       out.total = rand(m[1]); out.note = clean(m[2]);
     } else if ((m = t.match(/You (?:have )?received R\s?([\d,]+(?:\.\d{1,2})?) from (.+?)\.\s+Your available balance/i))) {
       out.total = rand(m[1]); out.mode = 'in'; out.note = clean(m[2]);
+    } else if ((m = t.match(/R\s?([\d,]+(?:\.\d{1,2})?) was withdrawn from your account (?:via|at) (.+?)\.\s+Bal\b/i))) {
+      // "R1,000 was withdrawn from your account via Pick n Pay. Bal R4,241.51."
+      out.total = rand(m[1]); out.note = 'Cash withdrawal at ' + clean(m[2]);
     } else if ((m = t.match(/You bought (.+?) from (.+?), for (\S+?)\.?\s+Your available balance/i))) {
       out.note = clean(m[1]) + ' (' + clean(m[2]) + ', ' + clean(m[3]) + ')';
       out.noAmount = true;
